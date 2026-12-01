@@ -1,0 +1,9 @@
+{
+  "name": "hotwheels-custom",
+  "version": "1.0.0",
+  "description": "Сайт заказа кастомных Hot Wheels",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2" }
+}

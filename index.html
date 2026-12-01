@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гараж 1:64 — кастомные Hot Wheels на заказ</title>
+<meta name="description" content="Кастомные Hot Wheels на заказ: перекраска, ливреи, диски, обвесы. Делаем по вашим запросам.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Rubik:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1e8d4;--ink:#1d1a16;--orange:#e4570f;--blue:#1d4b7a;--yellow:#f0b400;--card:#fbf6ea}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Rubik',sans-serif;color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1px);background-size:14px 14px;line-height:1.55}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.flag{height:18px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--paper) 0 50%) 0 0/18px 18px}
+
+header{padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-family:'Oswald';font-weight:700;font-size:26px;text-decoration:none;text-transform:uppercase}
+.logo span{color:var(--orange)}
+nav a{margin-left:22px;text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--orange)}
+
+.hero{padding:50px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,84px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:19px;max-width:480px;margin:22px 0 28px}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-family:'Oswald';font-size:20px;text-transform:uppercase;
+  padding:14px 28px;border:3px solid var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:.12s}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.reel{position:relative;max-width:300px;margin:0 auto;transform:rotate(2.5deg)}
+.reel::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(240,180,0,.8);transform:rotate(-3deg);z-index:2}
+.reel .frame{background:var(--card);padding:10px 10px 14px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#222}
+.reel .cap{font-family:'Caveat';font-size:24px;text-align:center;margin-top:6px}
+.reel .tag{position:absolute;right:-18px;bottom:60px;background:var(--blue);color:#fff;font-family:'Oswald';font-size:30px;
+  padding:4px 12px;border:3px solid var(--ink);transform:rotate(-6deg);z-index:2}
+.tg{display:inline-block;margin-left:14px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--orange)}
+.tg:hover{background:var(--yellow)}
+.contact{margin-top:22px;font-size:17px}
+.plate{background:var(--blue);color:#fff;padding:34px 28px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+  transform:rotate(2.5deg);position:relative}
+.plate::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(240,180,0,.75);transform:rotate(-3deg)}
+.plate b{display:block;font-family:'Oswald';font-size:70px;line-height:1}
+.plate small{font-family:'Caveat';font-size:26px;color:var(--yellow)}
+.plate ul{list-style:none;padding:0;margin-top:14px;font-size:15px}
+.plate li{padding:5px 0;border-top:1px dashed rgba(255,255,255,.4)}
+
+section{padding:64px 0}
+section h2{font-size:clamp(32px,5vw,50px);margin-bottom:10px}
+.note{font-family:'Caveat';font-size:26px;color:var(--orange);margin-bottom:28px;display:block}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.srv{background:var(--card);border:3px solid var(--ink);padding:22px;box-shadow:5px 5px 0 var(--ink)}
+.srv:nth-child(odd){transform:rotate(-.8deg)}
+.srv:nth-child(even){transform:rotate(.7deg)}
+.srv h3{font-size:24px;margin-bottom:8px}
+.srv.special{background:var(--yellow)}
+
+.dark{background:var(--ink);color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;margin-top:26px;counter-reset:s}
+.step{counter-increment:s;border-left:4px solid var(--orange);padding-left:16px}
+.step::before{content:"0" counter(s);font-family:'Oswald';font-size:38px;color:var(--orange)}
+.step h3{font-size:21px;margin:2px 0 6px}
+
+form{background:var(--card);border:3px solid var(--ink);padding:28px;box-shadow:8px 8px 0 var(--ink);display:grid;gap:16px;max-width:680px}
+label{font-weight:500;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;padding:11px 12px;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus,textarea:focus{outline:3px solid var(--yellow)}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#msg{font-weight:500;min-height:24px}
+#msg.err{color:#b3261e}
+
+footer{padding:30px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  nav a{margin-left:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="flag"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Гараж <span>1:64</span></a>
+    <nav><a href="#uslugi">Услуги</a><a href="#kak">Как заказать</a><a href="#zakaz">Заказ</a><a href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Твоя машинка.<br>Только <em>одна</em> такая.</h1>
+      <p>Делаем кастомные Hot Wheels вручную: перекрашиваем, меняем диски, рисуем ливреи. Расскажи, что хочешь, а мы сделаем.</p>
+      <a class="btn" href="#zakaz">Заказать свою</a><a class="tg" href="https://t.me/KrlvEr" target="_blank" rel="noopener">или напиши в Telegram: @KrlvEr</a>
+    </div>
+    <div class="reel">
+      <div class="frame">
+        <video src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video>
+        <div class="cap">всё вручную</div>
+      </div>
+      <div class="tag">1:64</div>
+    </div>
+  </div>
+</div>
+
+<section id="uslugi">
+  <div class="wrap">
+    <h2>Что мы делаем</h2>
+    <span class="note">и не только это, смотри последний пункт</span>
+    <div class="services">
+      <div class="srv"><h3>Перекраска</h3><p>Любой цвет, металлик, хамелеон, матовый или глянцевый лак.</p></div>
+      <div class="srv"><h3>Ливреи и рисунки</h3><p>Полосы, номера, логотипы, гоночные расцветки, надписи.</p></div>
+      <div class="srv"><h3>Диски и шины</h3><p>Меняем колёса на другие, ставим резиновые шины, подгоняем стойку.</p></div>
+      <div class="srv"><h3>Тюнинг</h3><p>Обвесы, спойлеры, занижение, детализация салона и фар.</p></div>
+      <div class="srv"><h3>Копия вашей машины</h3><p>Покажи фото своей реальной машины, и мы сделаем её миниатюру.</p></div>
+      <div class="srv special"><h3>Услуги по вашим запросам</h3><p>Нужно что-то другое? Подарок, набор, диорама, партия для коллекции. Опишите задачу, и мы скажем, возьмёмся ли и сколько это будет стоить.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="kak">
+  <div class="wrap">
+    <h2>Как заказать</h2>
+    <div class="steps">
+      <div class="step"><h3>Пишешь идею</h3><p>Через форму ниже. Можно с фото и примерами.</p></div>
+      <div class="step"><h3>Согласуем</h3><p>Свяжемся, уточним детали, назовём цену и срок.</p></div>
+      <div class="step"><h3>Делаем</h3><p>Работаем руками, при желании присылаем фото процесса.</p></div>
+      <div class="step"><h3>Отправляем</h3><p>Упаковываем так, чтобы доехала целой.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="zakaz">
+  <div class="wrap">
+    <h2>Оставить заказ</h2>
+    <span class="note">опиши как есть, разберёмся</span>
+    <p class="contact" style="margin:-10px 0 22px">Быстрее всего ответим в Telegram: <a class="tg" style="margin-left:4px" href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></p>
+    <form id="f">
+      <div class="row">
+        <label>Как к вам обращаться<input name="name" required maxlength="80"></label>
+        <label>Telegram / WhatsApp / телефон<input name="contact" required maxlength="80"></label>
+      </div>
+      <label>Какую машинку берём за основу (если знаете)<input name="base" maxlength="120" placeholder="например, Nissan Skyline GT-R или «на ваш выбор»"></label>
+      <label>Что хотите сделать<textarea name="idea" required maxlength="1500" placeholder="цвет, рисунок, диски, для чего это..."></textarea></label>
+      <label>Примерный бюджет (необязательно)<input name="budget" maxlength="60"></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <div id="msg"></div>
+    </form>
+  </div>
+</section>
+
+<div class="flag"></div>
+<footer>
+  <div class="wrap"><span>© <span id="y"></span> Гараж 1:64 · <a href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></span><span>Hot Wheels — торговая марка Mattel. Мы не связаны с компанией.</span></div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+const f = document.getElementById('f'), msg = document.getElementById('msg');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  msg.className = ''; msg.textContent = 'Отправляю...';
+  try {
+    const r = await fetch('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(f)))
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Ошибка');
+    msg.textContent = 'Заявка ушла. Скоро с вами свяжемся.';
+    f.reset();
+  } catch (err) {
+    msg.className = 'err';
+    msg.textContent = err.message;
+  }
+});
+</script>
+</body>
+</html>

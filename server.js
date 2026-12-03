@@ -7,7 +7,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// простая защита от спама: не больше 5 заявок в час с одного IP
+// не больше 5 заявок в час с одного IP
 const hits = new Map();
 function tooMany(ip) {
   const now = Date.now();
@@ -22,35 +22,43 @@ app.post('/api/order', async (req, res) => {
   if (tooMany(ip)) return res.status(429).json({ error: 'Слишком много заявок, попробуйте позже' });
 
   const clean = v => String(v || '').trim().slice(0, 1500);
-  const { name, contact, base, idea, budget } = req.body || {};
-  const order = {
-    name: clean(name), contact: clean(contact), base: clean(base),
-    idea: clean(idea), budget: clean(budget)
-  };
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true });
 
-  if (!order.name || !order.contact || !order.idea) {
+  const o = { name: clean(b.name), contact: clean(b.contact), base: clean(b.base), idea: clean(b.idea), budget: clean(b.budget) };
+  if (!o.name || !o.contact || !o.idea) {
     return res.status(400).json({ error: 'Заполните имя, контакт и описание' });
   }
 
   const text =
-    `Новая заявка\n\nИмя: ${order.name}\nКонтакт: ${order.contact}\n` +
-    `Базовая модель: ${order.base || '—'}\nБюджет: ${order.budget || '—'}\n\nИдея:\n${order.idea}`;
+    `Новая заявка с сайта әйбат кастом\n\n` +
+    `Имя: ${o.name}\nКонтакт: ${o.contact}\n` +
+    `Базовая модель: ${o.base || '—'}\nБюджет: ${o.budget || '—'}\n\nЧто хотят сделать:\n${o.idea}`;
   console.log(text);
 
-  // Уведомление в Telegram (по желанию): задайте TG_TOKEN и TG_CHAT_ID в Render → Environment
-  if (process.env.TG_TOKEN && process.env.TG_CHAT_ID) {
-    try {
-      await fetch(`https://api.telegram.org/bot${process.env.TG_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: process.env.TG_CHAT_ID, text })
-      });
-    } catch (e) {
-      console.error('Telegram error:', e.message);
-    }
+  const key = process.env.RESEND_API_KEY, to = process.env.MAIL_TO;
+  if (!key || !to) {
+    console.error('Не заданы RESEND_API_KEY или MAIL_TO');
+    return res.status(500).json({ error: 'Почта не настроена. Напишите в Telegram @KrlvEr' });
   }
 
-  res.json({ ok: true });
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'әйбат кастом <onboarding@resend.dev>',
+        to: [to],
+        subject: `Новая заявка от ${o.name}`,
+        text
+      })
+    });
+    if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
+    res.json({ ok: true });
+  } catch (e) {
+    console.error('Ошибка отправки почты:', e.message);
+    res.status(500).json({ error: 'Не удалось отправить. Напишите в Telegram @KrlvEr' });
+  }
 });
 
 app.listen(PORT, () => console.log(`Сайт запущен на порту ${PORT}`));

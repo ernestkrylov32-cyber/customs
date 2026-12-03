@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Гараж 1:64 — кастомные Hot Wheels на заказ</title>
+<title>әйбат кастом — кастомные Hot Wheels на заказ</title>
 <meta name="description" content="Кастомные Hot Wheels на заказ: перекраска, ливреи, диски, обвесы. Делаем по вашим запросам.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +78,29 @@ textarea{min-height:130px;resize:vertical}
 #msg{font-weight:500;min-height:24px}
 #msg.err{color:#b3261e}
 
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.item{background:var(--card);border:3px solid var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);text-align:center}
+.item:nth-child(odd){transform:rotate(-.6deg)}.item:nth-child(even){transform:rotate(.6deg)}
+.pic{position:relative;height:150px;margin-bottom:8px;display:flex;align-items:center;justify-content:center}
+.pic svg{width:100%;max-height:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:2px solid var(--ink)}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.works figure{background:var(--card);border:3px solid var(--ink);padding:10px 10px 14px;box-shadow:5px 5px 0 var(--ink)}
+.works figure:nth-child(odd){transform:rotate(-.8deg)}.works figure:nth-child(even){transform:rotate(.8deg)}
+.works img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.works figcaption{font-family:'Caveat';font-size:23px;text-align:center;margin-top:6px}
+.item h3{font-size:21px}.item p{font-size:14px}
+.cta{margin-top:50px;background:var(--yellow);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;text-align:center}
+.cta h3{font-size:30px;margin-bottom:8px}.cta p{margin-bottom:18px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.gal figure{position:relative;background:var(--card);border:3px solid var(--ink);padding:10px 10px 8px;box-shadow:5px 5px 0 var(--ink)}
+.gal figure:nth-child(odd){transform:rotate(-1deg)}.gal figure:nth-child(even){transform:rotate(1deg)}
+.gal figure::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(240,180,0,.75);transform:rotate(-3deg);z-index:1}
+.gal img{display:block;width:100%;aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.15) saturate(1.05)}
+.gal figcaption{font-family:'Caveat';font-size:22px;text-align:center;line-height:1.1;padding:6px 4px 2px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{border:3px solid var(--ink);background:var(--yellow);padding:6px 16px;font-family:'Oswald';text-transform:uppercase;font-size:19px;box-shadow:3px 3px 0 var(--ink)}
+.chips span:nth-child(odd){transform:rotate(-1.5deg)}.chips span:nth-child(even){transform:rotate(1.2deg)}
 footer{padding:30px 0 40px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
@@ -93,8 +116,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="flag"></div>
 <header>
   <div class="wrap">
-    <a class="logo" href="#">Гараж <span>1:64</span></a>
-    <nav><a href="#uslugi">Услуги</a><a href="#kak">Как заказать</a><a href="#zakaz">Заказ</a><a href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></nav>
+    <a class="logo" href="#">әйбат <span>кастом</span></a>
+    <nav><a href="#uslugi">Услуги</a><a href="#kak">Как заказать</a><a href="#katalog">Диски и декали</a><a href="#raboty">Работы</a><a href="#zakaz">Заказ</a><a href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></nav>
   </div>
 </header>
 
@@ -103,7 +126,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div>
       <h1>Твоя машинка.<br>Только <em>одна</em> такая.</h1>
       <p>Делаем кастомные Hot Wheels вручную: перекрашиваем, меняем диски, рисуем ливреи. Расскажи, что хочешь, а мы сделаем.</p>
-      <a class="btn" href="#zakaz">Заказать свою</a><a class="tg" href="https://t.me/KrlvEr" target="_blank" rel="noopener">или напиши в Telegram: @KrlvEr</a>
+      <a class="btn" href="#zakaz">Заказать свою</a><a class="tg" href="#katalog">смотреть диски и декали</a>
     </div>
     <div class="reel">
       <div class="frame">
@@ -134,7 +157,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <h2>Как заказать</h2>
     <div class="steps">
-      <div class="step"><h3>Пишешь идею</h3><p>Через форму ниже. Можно с фото и примерами.</p></div>
+      <div class="step"><h3>Пишешь идею</h3><p>Пишешь в Telegram @KrlvEr. Можно с фото и примерами.</p></div>
       <div class="step"><h3>Согласуем</h3><p>Свяжемся, уточним детали, назовём цену и срок.</p></div>
       <div class="step"><h3>Делаем</h3><p>Работаем руками, при желании присылаем фото процесса.</p></div>
       <div class="step"><h3>Отправляем</h3><p>Упаковываем так, чтобы доехала целой.</p></div>
@@ -142,28 +165,49 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </section>
 
+<section id="katalog">
+  <div class="wrap">
+    <h2>Диски и шины</h2>
+    <span class="note">любой цвет, рисунок спиц и шины с надписями</span>
+    <div class="gal"><figure><img src="images/wheel-1.jpg" alt="Цветные диски на осях" loading="lazy"><figcaption>Цветные диски на осях</figcaption></figure><figure><img src="images/wheel-2.jpg" alt="Диски с резиновыми шинами и надписями" loading="lazy"><figcaption>Диски с резиновыми шинами и надписями</figcaption></figure><figure><img src="images/wheel-3.jpg" alt="Комплекты колёс под любую модель" loading="lazy"><figcaption>Комплекты колёс под любую модель</figcaption></figure><figure><img src="images/wheel-4.jpg" alt="Рисунки спиц на любой вкус" loading="lazy"><figcaption>Рисунки спиц на любой вкус</figcaption></figure></div>
+    <h2 style="margin-top:56px">Декали</h2>
+    <span class="note">наклейки и рисунки на кузов</span>
+    <div class="chips"><span>Гоночные полосы</span><span>Номера</span><span>Огонь</span><span>Шашечки</span><span>Молнии</span><span>Свой логотип</span></div>
+    <div class="cta"><h3>Нужен другой диск или своя наклейка?</h3><p>Опишите идею или пришлите фото, скажем цену и срок.</p><a class="btn" href="https://t.me/KrlvEr" target="_blank" rel="noopener">Написать @KrlvEr</a></div>
+  </div>
+</section>
+
 <section id="zakaz">
   <div class="wrap">
     <h2>Оставить заказ</h2>
     <span class="note">опиши как есть, разберёмся</span>
-    <p class="contact" style="margin:-10px 0 22px">Быстрее всего ответим в Telegram: <a class="tg" style="margin-left:4px" href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></p>
     <form id="f">
       <div class="row">
         <label>Как к вам обращаться<input name="name" required maxlength="80"></label>
         <label>Telegram / WhatsApp / телефон<input name="contact" required maxlength="80"></label>
       </div>
       <label>Какую машинку берём за основу (если знаете)<input name="base" maxlength="120" placeholder="например, Nissan Skyline GT-R или «на ваш выбор»"></label>
-      <label>Что хотите сделать<textarea name="idea" required maxlength="1500" placeholder="цвет, рисунок, диски, для чего это..."></textarea></label>
+      <label>Что хотите сделать<textarea name="idea" required maxlength="1500" placeholder="цвет, диски, декали, для чего это..."></textarea></label>
       <label>Примерный бюджет (необязательно)<input name="budget" maxlength="60"></label>
+      <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <button class="btn" type="submit">Отправить заявку</button>
       <div id="msg"></div>
     </form>
   </div>
 </section>
 
+<section id="raboty">
+  <div class="wrap">
+    <h2>Готовые кастомы</h2>
+    <span class="note">наши работы</span>
+    <script>function chk(){var s=document.getElementById('raboty');if(s&&!s.querySelector('figure'))s.style.display='none'}</script>
+    <div class="works"><figure><img src="images/work-1.jpg" alt="Готовый кастом 1" loading="lazy" onerror="this.parentElement.remove();chk()"><figcaption>кастом №1</figcaption></figure><figure><img src="images/work-2.jpg" alt="Готовый кастом 2" loading="lazy" onerror="this.parentElement.remove();chk()"><figcaption>кастом №2</figcaption></figure><figure><img src="images/work-3.jpg" alt="Готовый кастом 3" loading="lazy" onerror="this.parentElement.remove();chk()"><figcaption>кастом №3</figcaption></figure><figure><img src="images/work-4.jpg" alt="Готовый кастом 4" loading="lazy" onerror="this.parentElement.remove();chk()"><figcaption>кастом №4</figcaption></figure><figure><img src="images/work-5.jpg" alt="Готовый кастом 5" loading="lazy" onerror="this.parentElement.remove();chk()"><figcaption>кастом №5</figcaption></figure><figure><img src="images/work-6.jpg" alt="Готовый кастом 6" loading="lazy" onerror="this.parentElement.remove();chk()"><figcaption>кастом №6</figcaption></figure></div>
+  </div>
+</section>
+
 <div class="flag"></div>
 <footer>
-  <div class="wrap"><span>© <span id="y"></span> Гараж 1:64 · <a href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></span><span>Hot Wheels — торговая марка Mattel. Мы не связаны с компанией.</span></div>
+  <div class="wrap"><span>© <span id="y"></span> әйбат кастом · <a href="https://t.me/KrlvEr" target="_blank" rel="noopener">@KrlvEr</a></span><span>Hot Wheels — торговая марка Mattel. Мы не связаны с компанией.</span></div>
 </footer>
 
 <script>
@@ -187,6 +231,7 @@ f.addEventListener('submit', async e => {
     msg.textContent = err.message;
   }
 });
+
 </script>
 </body>
 </html>
